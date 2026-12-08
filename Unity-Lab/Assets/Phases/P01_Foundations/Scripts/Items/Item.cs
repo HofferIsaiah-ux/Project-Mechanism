@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "Item", menuName = "Inventory/Item")]
-public abstract class Item : ScriptableObject
+public class Item : ScriptableObject
 {
     public new string name;         // Name of the item 
     public Sprite icon;          // Item's image in inventory 
