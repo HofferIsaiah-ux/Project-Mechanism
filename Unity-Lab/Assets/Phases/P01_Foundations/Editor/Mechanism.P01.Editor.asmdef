@@ -1,0 +1,17 @@
+{
+    "name": "Mechanism.PO1.Editor",
+    "rootNamespace": "",
+    "references": [
+        "GUID:e92f174fb60ee504497cf74841ef4179",
+        "GUID:4edae7e68856d1b4eab017c1f1a259ca"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

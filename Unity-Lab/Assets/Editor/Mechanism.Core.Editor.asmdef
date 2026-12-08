@@ -1,0 +1,16 @@
+{
+    "name": "Mechanism.Core.Editor",
+    "rootNamespace": "",
+    "references": [
+        "GUID:e92f174fb60ee504497cf74841ef4179"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
