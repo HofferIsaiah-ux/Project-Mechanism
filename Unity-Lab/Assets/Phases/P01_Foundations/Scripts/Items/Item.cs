@@ -1,12 +1,15 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "Item", menuName = "Inventory/Item")]
-public class Item : ScriptableObject
+public abstract class Item : ScriptableObject
 {
-    public new string name;         // Name of the item 
-    public Sprite icon;          // Item's image in inventory 
+    [Header("Universal Item Data")]
+    private string  _displayName;   // Name of the item 
+    private Sprite  _icon;          // Item's image in inventory 
 
-    public int maxStack;        // How many of the item can fit on one inventory slot 
-    public float sellPrice;     // How much the item sells for
+    [Min(1)]
+    private int     _maxStack = 1;      // How many of the item can fit on one inventory slot 
+    
+    [Min(-1)]
+    private float   _sellPrice;     // How much the item sells for (-1 means Cannot sell)
 
 }

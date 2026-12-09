@@ -1,8 +1,9 @@
+using UnityEditor.Build.Player;
 using UnityEngine; 
 
 interface IItemEffect
 {
-    void Apply(); 
+    void Apply(PlayerStats target); 
 
-    void Remove();
+    void Remove(PlayerStats target);
 }

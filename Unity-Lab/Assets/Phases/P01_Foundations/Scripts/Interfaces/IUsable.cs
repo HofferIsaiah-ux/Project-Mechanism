@@ -2,5 +2,5 @@ using UnityEngine;
 
 interface IUsable 
 {
-    void Use();            // Use the item given 
+    void Use(PlayerStats user);            // Use the item given 
 }
