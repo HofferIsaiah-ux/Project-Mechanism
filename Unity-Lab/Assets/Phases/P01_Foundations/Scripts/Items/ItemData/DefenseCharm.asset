@@ -16,5 +16,5 @@ MonoBehaviour:
   <Icon>k__BackingField: {fileID: 0}
   <MaxStack>k__BackingField: 1
   <SellPrice>k__BackingField: 0
-  _passiveEffect: {fileID: 11400000, guid: 73c9fb0732ad05645b0a37e8460dea5e, type: 2}
-  _activeEffect: {fileID: 11400000, guid: bae308445aa2b8f4692ef08daa00d74e, type: 2}
+  _passiveEffect: {fileID: 0}
+  _activeEffect: {fileID: 0}

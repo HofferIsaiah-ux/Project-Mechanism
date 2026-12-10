@@ -10,6 +10,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 17f75aba63065b548ae1aaf3edc2b387, type: 3}
-  m_Name: ActiveDefenseEffect
-  m_EditorClassIdentifier: Mechanism.P01::DefenseEffect
-  _defenseAmount: 20
+  m_Name: MoreDefenseREffect
+  m_EditorClassIdentifier: Mechanism.P01::DefenseCharm
+  _defenseAmount: 0

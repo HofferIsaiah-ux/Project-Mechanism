@@ -15,6 +15,13 @@ public class ItemTest : MonoBehaviour
             if (item is IUsable u) u.Use(_player.GetComponent<PlayerStats>());
             if (item is IEquippable e) e.Equip(_player.GetComponent<PlayerStats>());
         }
+
+        PlayerStats stats = _player.GetComponent<PlayerStats>();
+
+        // foreach (var (key, item) in stats.Equipment.Items)
+        // {
+
+        // }
     }
 
     [ContextMenu("Use / Unequip all")]
