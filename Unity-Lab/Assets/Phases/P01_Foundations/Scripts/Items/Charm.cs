@@ -22,7 +22,7 @@ public class Charm : Item, IEquippable, IUsable
     {
         user.charmSlot = null;
         _passiveEffect.Remove(user);
-        _activeEffect.Remove(user);
+        _activeEffect.Remove(user);     // TODO: Will be moved into Equipment/where timer lives 
     }
 
     public void Use(PlayerStats user) => _activeEffect.Apply(user);
