@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 865cd7f1a5f247e42aa01f2749eeec36, type: 3}
   m_Name: HealingPotion
   m_EditorClassIdentifier: Mechanism.P01::Potion
-  <DisplayName>k__BackingField: 
+  <DisplayName>k__BackingField: Low Grade Healing Potion
   <Icon>k__BackingField: {fileID: 0}
   <MaxStack>k__BackingField: 1
-  <SellPrice>k__BackingField: 0
-  _effect: {fileID: 0}
+  <SellPrice>k__BackingField: 4
+  _effect: {fileID: 11400000, guid: ed47b4dd6da0c8846bf1e6abc0df528d, type: 2}

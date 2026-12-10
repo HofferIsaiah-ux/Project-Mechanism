@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f09e739852989584c87bbf8d23a0b2b0, type: 3}
   m_Name: ManaEffect
   m_EditorClassIdentifier: Mechanism.P01::ManaPotion
-  _manaAmount: 0
+  _manaAmount: 10

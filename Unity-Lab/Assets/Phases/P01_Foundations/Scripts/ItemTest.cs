@@ -16,12 +16,10 @@ public class ItemTest : MonoBehaviour
             if (item is IEquippable e) e.Equip(_player.GetComponent<PlayerStats>());
         }
 
-        PlayerStats stats = _player.GetComponent<PlayerStats>();
-
-        // foreach (var (key, item) in stats.Equipment.Items)
-        // {
-
-        // }
+        foreach (var (key, item) in _player.GetComponent<PlayerStats>().Equipment.ValidEquipment)
+        {
+            Debug.Log($"{item} was added to {key} slot");
+        }
     }
 
     [ContextMenu("Use / Unequip all")]
@@ -30,6 +28,11 @@ public class ItemTest : MonoBehaviour
         foreach (var item in _items)
         {
             if (item is IEquippable e) e.UnEquip(_player.GetComponent<PlayerStats>());
+        }
+
+        foreach (var (key, item) in _player.GetComponent<PlayerStats>().Equipment.ValidEquipment)
+        {
+            Debug.Log($"{item} was  removed from {key} slot");
         }
     }
 }

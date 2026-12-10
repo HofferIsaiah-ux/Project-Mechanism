@@ -12,7 +12,7 @@ public class Sword : Item, IEquippable, IDurable
 
     public void LoseDurability(PlayerStats user) => _durability -= 1;
 
-    public void Equip(PlayerStats user) => user.Equipment.Equals(this);
+    public void Equip(PlayerStats user) => user.Equipment.Equip(this);
 
     public void UnEquip(PlayerStats user) => user.Equipment.UnEquip(EquipSlot);
 }

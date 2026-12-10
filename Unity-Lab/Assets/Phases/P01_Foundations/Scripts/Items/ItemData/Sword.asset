@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17ca6ba9d2cc6604e8784985a16a48f6, type: 3}
   m_Name: Sword
   m_EditorClassIdentifier: Mechanism.P01::Sword
-  <DisplayName>k__BackingField: 
+  <DisplayName>k__BackingField: Broken Sword
   <Icon>k__BackingField: {fileID: 0}
   <MaxStack>k__BackingField: 1
   <SellPrice>k__BackingField: 0
-  _durability: 0
+  _durability: 1

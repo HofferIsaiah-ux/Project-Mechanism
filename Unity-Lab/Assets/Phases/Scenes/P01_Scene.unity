@@ -351,6 +351,7 @@ GameObject:
   - component: {fileID: 1635837806}
   - component: {fileID: 1635837805}
   - component: {fileID: 1635837804}
+  - component: {fileID: 1635837807}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -373,11 +374,6 @@ MonoBehaviour:
   playerHealth: 50
   mana: 50
   playerTotalDefense: 0
-  charmSlot: {fileID: 0}
-  inventorySlots:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
 --- !u!212 &1635837805
 SpriteRenderer:
   serializedVersion: 2
@@ -452,6 +448,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1635837807
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1635837803}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b939aaa63cfca341981d7137c530aa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mechanism.P01::Equipment
 --- !u!1 &1666587785
 GameObject:
   m_ObjectHideFlags: 0
@@ -558,9 +566,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Mechanism.P01::ItemTest
   _player: {fileID: 1635837803}
   _items:
-  - {fileID: 11400000, guid: 0d1ac590a23cd544d9a3ef0a7932d066, type: 2}
-  - {fileID: 11400000, guid: ed47b4dd6da0c8846bf1e6abc0df528d, type: 2}
-  - {fileID: 11400000, guid: 92642c03cfb904241b595a58803ac112, type: 2}
+  - {fileID: 11400000, guid: 31622c83b949bf94a9018361489f468c, type: 2}
+  - {fileID: 11400000, guid: 31622c83b949bf94a9018361489f468c, type: 2}
+  - {fileID: 11400000, guid: de1834fb2d1691f4eafcf15e3835e691, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

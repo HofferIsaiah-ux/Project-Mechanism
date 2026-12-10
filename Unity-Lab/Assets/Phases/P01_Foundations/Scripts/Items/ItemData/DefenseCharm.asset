@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3b607a013437314a8baa72cb57b2d32, type: 3}
   m_Name: DefenseCharm
   m_EditorClassIdentifier: Mechanism.P01::Charm
-  <DisplayName>k__BackingField: 
+  <DisplayName>k__BackingField: 'Simple Defense Charm '
   <Icon>k__BackingField: {fileID: 0}
   <MaxStack>k__BackingField: 1
-  <SellPrice>k__BackingField: 0
-  _passiveEffect: {fileID: 0}
-  _activeEffect: {fileID: 0}
+  <SellPrice>k__BackingField: 5
+  _passiveEffect: {fileID: 11400000, guid: 0d1ac590a23cd544d9a3ef0a7932d066, type: 2}
+  _activeEffect: {fileID: 11400000, guid: 0517520a4c058004596fcbb711ad010c, type: 2}

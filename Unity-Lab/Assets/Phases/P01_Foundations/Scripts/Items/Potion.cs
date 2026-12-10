@@ -3,6 +3,8 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Inventory/Item/Potion")]
 public class Potion : Item, IUsable
 {
+    public float Cooldown { get; private set; }
+
     [Header("Potion Data")]
 
     [SerializeField]

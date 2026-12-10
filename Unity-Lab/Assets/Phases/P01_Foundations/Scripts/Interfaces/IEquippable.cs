@@ -8,7 +8,7 @@ public enum EquipSlots
 
 public interface IEquippable
 {
-    EquipSlots EquipSlot { get; }           // Gets the type of item
+    public EquipSlots EquipSlot { get; }           // Gets the type of item
 
     void Equip(PlayerStats user);           // Equip the item given 
 
