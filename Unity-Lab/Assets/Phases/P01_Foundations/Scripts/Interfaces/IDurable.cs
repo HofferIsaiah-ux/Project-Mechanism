@@ -1,6 +1,6 @@
 using UnityEngine; 
 
-interface IDurable
+public interface IDurable
 {
     void LoseDurability(PlayerStats user);             // Given item loses durability
 }

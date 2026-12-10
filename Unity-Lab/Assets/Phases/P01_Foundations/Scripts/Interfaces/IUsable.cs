@@ -1,6 +1,6 @@
 using UnityEngine;
 
-interface IUsable 
+public interface IUsable 
 {
     void Use(PlayerStats user);            // Use the item given 
 }

@@ -1,7 +1,6 @@
-using UnityEditor.Build.Player;
 using UnityEngine; 
 
-interface IItemEffect
+public interface IItemEffect
 {
     void Apply(PlayerStats target); 
 

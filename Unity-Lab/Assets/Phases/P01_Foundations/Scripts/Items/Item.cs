@@ -3,13 +3,18 @@ using UnityEngine;
 public abstract class Item : ScriptableObject
 {
     [Header("Universal Item Data")]
-    private string  _displayName;   // Name of the item 
-    private Sprite  _icon;          // Item's image in inventory 
+    [field: SerializeField]
+    public string _displayName { get; private set; }       // Name of the item 
 
+    [field: SerializeField]
+    public Sprite _icon { get; private set; }       // Item's image in inventory 
+
+    [field: SerializeField]
     [Min(1)]
-    private int     _maxStack = 1;      // How many of the item can fit on one inventory slot 
-    
+    public int _maxStack { get; private set; } = 1;  // How many of the item can fit on one inventory slot 
+
+    [field: SerializeField]
     [Min(-1)]
-    private float   _sellPrice;     // How much the item sells for (-1 means Cannot sell)
+    public float _sellPrice { get; private set; }       // How much the item sells for (-1 means Cannot sell)
 
 }

@@ -1,9 +1,16 @@
-using UnityEngine; 
+using UnityEngine;
 
-[CreateAssetMenu(menuName = "Inventory/Sword")]
-public class Sword : Weapon
-{   
-    public override void LoseDurability(PlayerStats user)   => durability -= 1; 
+[CreateAssetMenu(menuName = "Inventory/Item/Sword")]
+public class Sword : Item, IEquippable, IDurable
+{
+    [Header("Sword Data")]
 
-    public override void Equip(PlayerStats user)            => user.weaponSlot = this; 
+    [SerializeField]
+    private int _durability;
+
+    public void LoseDurability(PlayerStats user) => _durability -= 1;
+
+    public void Equip(PlayerStats user) => user.equipSlot = this;
+
+    public void UnEquip(PlayerStats user) => user.equipSlot = null;
 }
