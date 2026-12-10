@@ -6,10 +6,10 @@ public class Potion : Item, IUsable
     [Header("Potion Data")]
 
     [SerializeField]
-    private AddItemEffect _effect;
+    private ItemEffect _effect;
 
     // TODO: Somehow add to inventory
 
-    public void Use(PlayerStats user) => _effect.AddEffect(user);
+    public void Use(PlayerStats user) => _effect.Apply(user);
 
 }

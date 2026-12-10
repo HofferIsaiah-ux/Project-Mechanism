@@ -6,7 +6,7 @@ public class Sword : Item, IEquippable, IDurable
     [Header("Sword Data")]
 
     [SerializeField]
-    private int _durability;
+    private int _durability; // TODO: Will be moved in Week 3 
 
     public void LoseDurability(PlayerStats user) => _durability -= 1;
 

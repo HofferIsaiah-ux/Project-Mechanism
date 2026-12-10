@@ -1,16 +1,15 @@
-using NUnit.Framework;
 using UnityEngine;
 
 public class PlayerStats : MonoBehaviour
 {
-    [field: SerializeField]
+    [SerializeField]
     public int playerHealth = 50;
 
-    [field: SerializeField]
+    [SerializeField]
     public int mana = 50;
 
     // Stats 
-    [field: SerializeField]
+    [SerializeField]
     public int playerTotalDefense = 0;
 
     // Inventory Slots - for now
