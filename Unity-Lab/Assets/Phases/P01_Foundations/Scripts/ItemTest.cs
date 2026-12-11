@@ -1,3 +1,5 @@
+using System.Linq;
+using Codice.CM.Common.Purge;
 using UnityEngine;
 
 public class ItemTest : MonoBehaviour
@@ -12,27 +14,30 @@ public class ItemTest : MonoBehaviour
     {
         foreach (var item in _items)
         {
-            if (item is IUsable u) u.Use(_player.GetComponent<PlayerStats>());
             if (item is IEquippable e) e.Equip(_player.GetComponent<PlayerStats>());
-        }
-
-        foreach (var (key, item) in _player.GetComponent<PlayerStats>().Equipment.ValidEquipment)
-        {
-            Debug.Log($"{item} was added to {key} slot");
         }
     }
 
     [ContextMenu("Use / Unequip all")]
     private void UnEquip()
     {
-        foreach (var item in _items)
-        {
-            if (item is IEquippable e) e.UnEquip(_player.GetComponent<PlayerStats>());
-        }
+        PlayerStats stats = _player.GetComponent<PlayerStats>();
+        Equipment equipment = stats.Equipment;
 
-        foreach (var (key, item) in _player.GetComponent<PlayerStats>().Equipment.ValidEquipment)
+        foreach (var item in equipment.ValidEquipment.Values.ToList())
         {
-            Debug.Log($"{item} was  removed from {key} slot");
+            if (item is IEquippable equippable) equippable.UnEquip(stats);
         }
     }
+
+    [ContextMenu("Use / Use all")]
+    private void Use()
+    {
+        foreach (var item in _items)
+        {
+            if (item is IUsable u) u.Use(_player.GetComponent<PlayerStats>());
+        }
+    }
+
+
 }

@@ -1,3 +1,5 @@
+using System.Diagnostics.Tracing;
+using System.Runtime.InteropServices;
 using UnityEngine;
 
 public interface IUsable

@@ -1,25 +1,28 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SocialPlatforms;
-using UnityEngine.UIElements;
 
 public class Equipment : MonoBehaviour
 {
-    [SerializeField]
-    private Dictionary<EquipSlots, IEquippable> _validEquipment = new Dictionary<EquipSlots, IEquippable>();
-
+    // Equipped Items 
+    private Dictionary<EquipSlots, IEquippable> _validEquipment = new();
     public IReadOnlyDictionary<EquipSlots, IEquippable> ValidEquipment => _validEquipment;
 
     // Cooldowns 
     private Dictionary<IUsable, float> _itemCooldowns = new();
     public IReadOnlyDictionary<IUsable, float> ItemCooldowns => _itemCooldowns;
 
+    // Coroutines 
+    private Dictionary<IUsable, IEnumerator> _activeRoutines = new();
+    public IReadOnlyDictionary<IUsable, IEnumerator> ActiveRoutines => _activeRoutines;
+
     public void Equip(IEquippable item)
     {
         if (!_validEquipment.ContainsKey(item.EquipSlot))
         {
             _validEquipment.Add(item.EquipSlot, item);
+
+            if (item is IUsable use) _itemCooldowns[use] = Mathf.NegativeInfinity;
 
             return;
         }
@@ -31,9 +34,9 @@ public class Equipment : MonoBehaviour
 
     public void UnEquip(EquipSlots slot)
     {
-        if (_validEquipment.ContainsKey(slot))
+        if (ValidEquipment.ContainsKey(slot))
         {
-            _validEquipment[slot] = null;
+            _validEquipment.Remove(slot);
 
             return;
         }
@@ -41,7 +44,13 @@ public class Equipment : MonoBehaviour
 
     public void UseCharm(Charm charm)
     {
-        StartCoroutine(StartAbilityRoutine(charm));
+        if (IsOnCooldown(charm))
+        {
+            IEnumerator routine = StartAbilityRoutine(charm);
+            _activeRoutines[charm] = routine;
+
+            StartCoroutine(routine);
+        }
     }
 
 
@@ -52,9 +61,10 @@ public class Equipment : MonoBehaviour
         _itemCooldowns[usable] = Time.time;
     }
 
-    public bool IsOnCooldown(IUsable usable)
+    private bool IsOnCooldown(IUsable usable)
     {
-        if (!_itemCooldowns.TryGetValue(usable, out float time))
+
+        if (!ItemCooldowns.TryGetValue(usable, out float time))
         {
             return false;
         }
@@ -65,16 +75,33 @@ public class Equipment : MonoBehaviour
 
     #region Coroutines 
 
+    // TODO: Should also work for any IUsable/ Anything with cooldown? 
     private IEnumerator StartAbilityRoutine(Charm charm)
     {
-        Debug.Log($"{charm} Called");
+        try
+        {
+            StartCooldown(charm);
 
-        charm.ActiveEffect.Apply(GetComponent<PlayerStats>());
+            charm.ActiveEffect.Apply(GetComponent<PlayerStats>());
 
-        yield return new WaitForSeconds(charm.ActiveDuration);
+            yield return new WaitForSeconds(charm.ActiveDuration);
+        }
+        finally
+        {
+            charm.ActiveEffect.Remove(GetComponent<PlayerStats>());
+        }
+    }
 
-        charm.ActiveEffect.Remove(GetComponent<PlayerStats>());
-        StartCooldown(charm);
+    public void StopRoutine(Charm charm)
+    {
+        if (ActiveRoutines.TryGetValue(charm, out IEnumerator routine) && routine != null)
+        {
+            StopCoroutine(routine);
+
+            _activeRoutines.Remove(charm);
+
+            (routine as System.IDisposable)?.Dispose();
+        }
     }
     #endregion
 }

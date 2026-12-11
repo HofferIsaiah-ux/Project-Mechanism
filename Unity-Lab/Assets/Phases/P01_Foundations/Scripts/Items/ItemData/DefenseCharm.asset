@@ -16,5 +16,6 @@ MonoBehaviour:
   <Icon>k__BackingField: {fileID: 0}
   <MaxStack>k__BackingField: 1
   <SellPrice>k__BackingField: 5
-  _passiveEffect: {fileID: 11400000, guid: 0d1ac590a23cd544d9a3ef0a7932d066, type: 2}
-  _activeEffect: {fileID: 11400000, guid: 0517520a4c058004596fcbb711ad010c, type: 2}
+  <PassiveEffect>k__BackingField: {fileID: 11400000, guid: 0d1ac590a23cd544d9a3ef0a7932d066, type: 2}
+  <ActiveEffect>k__BackingField: {fileID: 11400000, guid: 0517520a4c058004596fcbb711ad010c, type: 2}
+  <ActiveDuration>k__BackingField: 5

@@ -5,8 +5,6 @@ using UnityEngine;
 public class Charm : Item, IEquippable, IUsable
 {
     public EquipSlots EquipSlot { get; private set; } = EquipSlots.Charm;
-    public float Cooldown { get; private set; }
-
 
     [Header("Charm Data")]
 
@@ -19,23 +17,40 @@ public class Charm : Item, IEquippable, IUsable
     [field: SerializeField]
     public float ActiveDuration { get; private set; }               // How long the active effect last for
 
-    // Should player just have its own equip functions? user.EquipCharm(this)+
+    [field: SerializeField]
+    public float Cooldown { get; private set; }
+
+    private void Awake()
+    {
+        // Add active to cooldown as cooldown starts at start of Equipment.StartAbilityRoutine
+        Cooldown += ActiveDuration;
+    }
+
     public void Equip(PlayerStats user)
     {
+        if (user.Equipment.ValidEquipment.ContainsKey(EquipSlot)) return;
+
         user.Equipment.Equip(this);
         PassiveEffect.Apply(user);
     }
 
     public void UnEquip(PlayerStats user)
     {
+        if (!user.Equipment.ValidEquipment.ContainsKey(EquipSlot)) return;
+
         user.Equipment.UnEquip(EquipSlot);
 
-        PassiveEffect.Remove(user);
+        PassiveEffect.Remove(user);             // Stop passive 
+        user.Equipment.StopRoutine(this);       // Stop active 
     }
     public void Use(PlayerStats user)
     {
+        // Check if charm is actually equipped 
+        if (!user.Equipment.ValidEquipment.TryGetValue(EquipSlot, out IEquippable equippable)
+            || !ReferenceEquals(equippable, this))
 
-        if (user.Equipment.IsOnCooldown(this)) return;
-        else user.Equipment.UseCharm(this);
+            return;
+
+        user.Equipment.UseCharm(this);
     }
 }
