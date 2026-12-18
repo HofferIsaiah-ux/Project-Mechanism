@@ -19,3 +19,4 @@ MonoBehaviour:
   <PassiveEffect>k__BackingField: {fileID: 11400000, guid: 0d1ac590a23cd544d9a3ef0a7932d066, type: 2}
   <ActiveEffect>k__BackingField: {fileID: 11400000, guid: 0517520a4c058004596fcbb711ad010c, type: 2}
   <ActiveDuration>k__BackingField: 5
+  <Cooldown>k__BackingField: 3

@@ -28,10 +28,10 @@ public class Charm : Item, IEquippable, IUsable
 
     public void Equip(PlayerStats user)
     {
-        if (user.Equipment.ValidEquipment.ContainsKey(EquipSlot)) return;
+        bool isEquipped = user.Equipment.Equip(this);
 
-        user.Equipment.Equip(this);
-        PassiveEffect.Apply(user);
+        // If successful equip - apply passive effect 
+        if (isEquipped) PassiveEffect.Apply(user);
     }
 
     public void UnEquip(PlayerStats user)
@@ -39,6 +39,8 @@ public class Charm : Item, IEquippable, IUsable
         if (!user.Equipment.ValidEquipment.ContainsKey(EquipSlot)) return;
 
         user.Equipment.UnEquip(EquipSlot);
+
+        Debug.Log("Removing Effects");
 
         PassiveEffect.Remove(user);             // Stop passive 
         user.Equipment.StopRoutine(this);       // Stop active 

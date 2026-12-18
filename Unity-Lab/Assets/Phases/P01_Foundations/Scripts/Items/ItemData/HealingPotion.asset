@@ -16,4 +16,5 @@ MonoBehaviour:
   <Icon>k__BackingField: {fileID: 0}
   <MaxStack>k__BackingField: 1
   <SellPrice>k__BackingField: 4
+  <Cooldown>k__BackingField: 1
   _effect: {fileID: 11400000, guid: ed47b4dd6da0c8846bf1e6abc0df528d, type: 2}

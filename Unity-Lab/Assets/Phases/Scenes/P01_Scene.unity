@@ -353,6 +353,7 @@ GameObject:
   - component: {fileID: 1635837807}
   - component: {fileID: 1635837804}
   - component: {fileID: 1635837808}
+  - component: {fileID: 1635837809}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -475,9 +476,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Mechanism.P01::ItemTest
   _player: {fileID: 1635837803}
   _items:
-  - {fileID: 11400000, guid: de1834fb2d1691f4eafcf15e3835e691, type: 2}
   - {fileID: 11400000, guid: 31622c83b949bf94a9018361489f468c, type: 2}
+  - {fileID: 11400000, guid: de1834fb2d1691f4eafcf15e3835e691, type: 2}
   - {fileID: 11400000, guid: d15561e283cae194ab2561cc8302b99a, type: 2}
+--- !u!114 &1635837809
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1635837803}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b82ac731b59c0d44d823e9d9233b6979, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mechanism.P01::Inventory
+  inventoryList: []
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
