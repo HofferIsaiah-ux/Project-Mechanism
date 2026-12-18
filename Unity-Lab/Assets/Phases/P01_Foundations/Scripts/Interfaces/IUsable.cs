@@ -1,6 +1,8 @@
 using UnityEngine;
 
-public interface IUsable 
+public interface IUsable
 {
-    void Use(PlayerStats user);            // Use the item given 
+    float Cooldown { get; }
+
+    void OnUse(PlayerStats user);            // Use the item given 
 }

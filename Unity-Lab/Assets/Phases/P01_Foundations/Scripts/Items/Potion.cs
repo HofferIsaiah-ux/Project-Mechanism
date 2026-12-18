@@ -3,6 +3,10 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Inventory/Item/Potion")]
 public class Potion : Item, IUsable
 {
+
+    [field: SerializeField]
+    public float Cooldown { get; private set; }
+
     [Header("Potion Data")]
 
     [SerializeField]
@@ -10,6 +14,6 @@ public class Potion : Item, IUsable
 
     // TODO: Somehow add to inventory
 
-    public void Use(PlayerStats user) => _effect.Apply(user);
+    public void OnUse(PlayerStats user) => _effect.Apply(user);
 
 }

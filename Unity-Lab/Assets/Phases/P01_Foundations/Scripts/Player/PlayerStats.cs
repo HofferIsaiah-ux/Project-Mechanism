@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class PlayerStats : MonoBehaviour
 {
+    public Equipment Equipment { get; private set; }
+
     [SerializeField]
     public int playerHealth = 50;
 
@@ -12,10 +14,9 @@ public class PlayerStats : MonoBehaviour
     [SerializeField]
     public int playerTotalDefense = 0;
 
-    // Inventory Slots - for now
-    public Charm charmSlot;
-
-    public IEquippable equipSlot;
-    public Item[] inventorySlots = new Item[3];
+    private void Awake()
+    {
+        Equipment = GetComponent<Equipment>();
+    }
 
 }

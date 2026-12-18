@@ -1,8 +1,16 @@
-using UnityEngine; 
+using UnityEngine;
 
-public interface IEquippable 
+public enum EquipSlots
 {
-    void Equip(PlayerStats user);          // Equip the item given 
+    Weapon,
+    Charm
+}
 
-    void UnEquip(PlayerStats user);         // Unequip item 
+public interface IEquippable
+{
+    public EquipSlots EquipSlot { get; }           // Gets the type of item
+
+    void OnEquipped(PlayerStats user);           // Equip the item given 
+
+    void OnUnEquipped(PlayerStats user);         // Unequip item 
 }

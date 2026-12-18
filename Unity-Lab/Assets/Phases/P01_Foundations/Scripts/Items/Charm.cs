@@ -3,27 +3,26 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Inventory/Item/Charm")]
 public class Charm : Item, IEquippable, IUsable
 {
+    public EquipSlots EquipSlot { get; private set; } = EquipSlots.Charm;
+
     [Header("Charm Data")]
 
-    [SerializeField]
-    private ItemEffect _passiveEffect;
+    [field: SerializeField]
+    public ReversibleEffect PassiveEffect { get; private set; }
 
-    [SerializeField]
-    private ItemEffect _activeEffect;
+    [field: SerializeField]
+    public ReversibleEffect ActiveEffect { get; private set; }
 
-    // Should player just have its own equip functions? user.EquipCharm(this)
-    public void Equip(PlayerStats user)
-    {
-        user.charmSlot = this;
-        _passiveEffect.Apply(user);
-    }
+    [field: SerializeField]
+    public float ActiveDuration { get; private set; }                           // How long the active effect last for
 
-    public void UnEquip(PlayerStats user)
-    {
-        user.charmSlot = null;
-        _passiveEffect.Remove(user);
-        _activeEffect.Remove(user);     // TODO: Will be moved into Equipment/where timer lives 
-    }
+    [field: SerializeField]
+    public float Cooldown { get; private set; }
 
-    public void Use(PlayerStats user) => _activeEffect.Apply(user);
+    public float TotalCooldown => Cooldown + ActiveDuration;
+
+    public void OnEquipped(PlayerStats user) => PassiveEffect.Apply(user);      // Apply passive effect 
+
+    public void OnUnEquipped(PlayerStats user) => PassiveEffect.Remove(user);   // Stop passive
+    public void OnUse(PlayerStats user) => user.Equipment.UseCharm(this);       // Start active
 }

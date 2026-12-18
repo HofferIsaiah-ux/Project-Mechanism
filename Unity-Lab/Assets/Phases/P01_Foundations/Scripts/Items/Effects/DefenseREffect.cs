@@ -1,9 +1,9 @@
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Inventory/Effect/Defense")]
-public class DefenseEffect : ItemEffect
+public class DefenseREffect : ReversibleEffect
 {
-    [Header("Defense Data")]
+    [Header("Defense Charm Data")]
 
     [SerializeField]
     [Min(1)]
