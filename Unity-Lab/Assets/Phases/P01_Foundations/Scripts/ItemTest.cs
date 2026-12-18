@@ -12,9 +12,12 @@ public class ItemTest : MonoBehaviour
     [ContextMenu("Use / Equip all")]
     private void Equip()
     {
+        PlayerStats stats = _player.GetComponent<PlayerStats>();
+        Equipment equipment = stats.Equipment;
+
         foreach (var item in _inventory.inventoryList.ToList())
         {
-            if (item is IEquippable e) e.Equip(_player.GetComponent<PlayerStats>());
+            if (item is IEquippable e) equipment.Equip(e);
         }
     }
 
@@ -24,9 +27,9 @@ public class ItemTest : MonoBehaviour
         PlayerStats stats = _player.GetComponent<PlayerStats>();
         Equipment equipment = stats.Equipment;
 
-        foreach (var item in equipment.ValidEquipment.Values.ToList())
+        foreach (var item in equipment.Slots.Values.ToList())
         {
-            if (item is IEquippable equippable) equippable.UnEquip(stats);
+            if (item is IEquippable equippable) equipment.UnEquip(equippable.EquipSlot);
         }
     }
 
@@ -36,7 +39,7 @@ public class ItemTest : MonoBehaviour
         PlayerStats stats = _player.GetComponent<PlayerStats>();
         Equipment equipment = stats.Equipment;
 
-        foreach (var item in equipment.ValidEquipment.Values.ToList())
+        foreach (var item in equipment.Slots.Values.ToList())
         {
             if (item is IUsable u) u.Use(_player.GetComponent<PlayerStats>());
         }

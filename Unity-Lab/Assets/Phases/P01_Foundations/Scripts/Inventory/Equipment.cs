@@ -5,12 +5,15 @@ using UnityEngine;
 
 public class Equipment : MonoBehaviour
 {
+    // Player Stats 
+    private PlayerStats _stats;
+
     // Inventory
     private Inventory _inventory;
 
     // Equipped Items 
-    private Dictionary<EquipSlots, IEquippable> _validEquipment = new();
-    public IReadOnlyDictionary<EquipSlots, IEquippable> ValidEquipment => _validEquipment;
+    private Dictionary<EquipSlots, IEquippable> _slots = new();
+    public IReadOnlyDictionary<EquipSlots, IEquippable> Slots => _slots;
 
     // Cooldowns 
     private Dictionary<IUsable, float> _itemCooldowns = new();
@@ -22,60 +25,40 @@ public class Equipment : MonoBehaviour
 
     private void Awake()
     {
+        _stats = GetComponent<PlayerStats>();
+
         _inventory = GetComponent<Inventory>();
     }
 
     // Equip item; Returns true if successful equip 
-    public bool Equip(IEquippable equippable)
+    public void Equip(IEquippable equippable)
     {
-        if (!_validEquipment.ContainsKey(equippable.EquipSlot))
-        {
-            // Get Item type from IEquippable is an item, remove from inventory 
-            if (equippable is Item validItem)
-                if (_inventory.inventoryList.Contains(validItem)) _inventory.inventoryList.Remove(validItem);
+        if (Slots.ContainsKey(equippable.EquipSlot))
+            UnEquip(equippable.EquipSlot);                      // Remove item from equip slot
 
-            // Add item to equip slot 
-            _validEquipment.Add(equippable.EquipSlot, equippable);
+        if (equippable is Item item)
+            _inventory.Remove(item);                            // Remove item from inventory 
 
-            // If item is usable, reset the cooldown // TODO: Cooldowns should not reset on equip/unequip 
-            if (equippable is IUsable use) _itemCooldowns[use] = Mathf.NegativeInfinity;
+        _slots[equippable.EquipSlot] = equippable;              // Add item to slot 
 
-            return true;
-        }
-        // Replace/Swap items 
-        else
-        {
-            // Get current IEquippable in this equip slot
-            if (ValidEquipment.TryGetValue(equippable.EquipSlot, out IEquippable currentEquippable))
-            {
-                currentEquippable.UnEquip(GetComponent<PlayerStats>());     // Let IEquippable.UnEquip handle removing current item 
-
-                equippable.Equip(GetComponent<PlayerStats>());              // Let IEquippable.Equip handle adding new item 
-                return false;                                               // Returned false so passive effect is only applied once 
-            }
-        }
-
-        return false;
+        equippable.OnEquipped(_stats);                          // Let IEquippable.OnEquipped handle Item specific removal 
     }
 
     public void UnEquip(EquipSlots slot)
     {
-        // Get IEquippable in this equip slot 
-        if (ValidEquipment.TryGetValue(slot, out IEquippable equippable))
-        {
-            // Get item type 
-            if (equippable is Item item)
-                _inventory.inventoryList.Add(item);                    // Add removed item to inventory 
+        if (!_slots.Remove(slot, out var equippable)) return;   // If there is not item in [slot], leave 
 
-            _validEquipment.Remove(slot);                              // Remove equipped item
+        if (equippable is IUsable usable) StopRoutine(usable);
 
-            return;
-        }
+        equippable.OnUnEquipped(_stats);                        // Let IEquippable handle Item specific removal
+
+        if (equippable is Item item)
+            _inventory.Add(item);                               // Add item back to inventory 
     }
 
     public void UseCharm(Charm charm)
     {
-        if (IsOnCooldown(charm))
+        if (!IsOnCooldown(charm))
         {
             IEnumerator routine = StartAbilityRoutine(charm);
             _activeRoutines[charm] = routine;
@@ -87,12 +70,14 @@ public class Equipment : MonoBehaviour
 
 
     # region Cooldowns 
-    private void StartCooldown(IUsable usable)
+
+    // TODO: Change to not be Charm specific; need it to be for Total Cooldown
+    private void StartCooldown(Charm usable)
     {
         _itemCooldowns[usable] = Time.time;
     }
 
-    private bool IsOnCooldown(IUsable usable)
+    private bool IsOnCooldown(Charm usable)
     {
 
         if (!ItemCooldowns.TryGetValue(usable, out float time))
@@ -100,7 +85,7 @@ public class Equipment : MonoBehaviour
             return false;
         }
 
-        return Time.time >= time + usable.Cooldown;
+        return Time.time <= time + usable.TotalCooldown;
     }
     #endregion 
 
@@ -125,14 +110,14 @@ public class Equipment : MonoBehaviour
 
     // TODO: Should work with any IUsable 
     // Stops Routines; Used for IUsable components 
-    public void StopRoutine(Charm charm)
+    public void StopRoutine(IUsable usable)
     {
         // Make sure a routine is active/exists on this IUsable  
-        if (ActiveRoutines.TryGetValue(charm, out IEnumerator routine) && routine != null)
+        if (ActiveRoutines.TryGetValue(usable, out IEnumerator routine) && routine != null)
         {
             StopCoroutine(routine);
 
-            _activeRoutines.Remove(charm);
+            _activeRoutines.Remove(usable);
 
             // Make sure Try/Catch block in StartAbilityRoutine runs
             (routine as System.IDisposable)?.Dispose();

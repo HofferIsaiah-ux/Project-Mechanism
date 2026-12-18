@@ -10,7 +10,7 @@ public interface IEquippable
 {
     public EquipSlots EquipSlot { get; }           // Gets the type of item
 
-    void Equip(PlayerStats user);           // Equip the item given 
+    void OnEquipped(PlayerStats user);           // Equip the item given 
 
-    void UnEquip(PlayerStats user);         // Unequip item 
+    void OnUnEquipped(PlayerStats user);         // Unequip item 
 }

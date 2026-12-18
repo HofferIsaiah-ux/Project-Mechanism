@@ -1,7 +1,4 @@
-using System.Collections.Generic;
-using UnityEditor.Rendering;
 using UnityEngine;
-using UnityEngine.SocialPlatforms;
 
 public class PlayerStats : MonoBehaviour
 {
