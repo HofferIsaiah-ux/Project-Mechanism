@@ -13,9 +13,9 @@ public class Inventory : MonoBehaviour
         inventoryList.Add(item);
     }
 
-    public void Remove(Item item)
+    public bool Remove(Item item)
     {
-        inventoryList.Remove(item);
+        return inventoryList.Remove(item);
     }
 
 }

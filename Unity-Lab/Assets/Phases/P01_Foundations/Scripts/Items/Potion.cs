@@ -14,6 +14,6 @@ public class Potion : Item, IUsable
 
     // TODO: Somehow add to inventory
 
-    public void Use(PlayerStats user) => _effect.Apply(user);
+    public void OnUse(PlayerStats user) => _effect.Apply(user);
 
 }

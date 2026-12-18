@@ -41,7 +41,8 @@ public class ItemTest : MonoBehaviour
 
         foreach (var item in equipment.Slots.Values.ToList())
         {
-            if (item is IUsable u) u.Use(_player.GetComponent<PlayerStats>());
+            if (item is IUsable u)
+                if (u is IEquippable e) equipment.Use(e.EquipSlot); //u.Use(_player.GetComponent<PlayerStats>());
         }
     }
 

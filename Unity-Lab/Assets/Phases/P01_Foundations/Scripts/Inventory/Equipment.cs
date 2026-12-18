@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 public class Equipment : MonoBehaviour
@@ -30,14 +29,18 @@ public class Equipment : MonoBehaviour
         _inventory = GetComponent<Inventory>();
     }
 
-    // Equip item; Returns true if successful equip 
+    // Equip item; Only equips items in inventory 
     public void Equip(IEquippable equippable)
     {
+        if (equippable is Item item)
+        {
+            bool itemExists = _inventory.Remove(item);          // Remove item from inventory 
+
+            if (!itemExists) return;                             // New item is not in inventory; do not equip it
+        }
+
         if (Slots.ContainsKey(equippable.EquipSlot))
             UnEquip(equippable.EquipSlot);                      // Remove item from equip slot
-
-        if (equippable is Item item)
-            _inventory.Remove(item);                            // Remove item from inventory 
 
         _slots[equippable.EquipSlot] = equippable;              // Add item to slot 
 
@@ -54,6 +57,17 @@ public class Equipment : MonoBehaviour
 
         if (equippable is Item item)
             _inventory.Add(item);                               // Add item back to inventory 
+    }
+
+    public void Use(EquipSlots slot)
+    {
+        // Make sure this item is equipped 
+        if (!_slots.TryGetValue(slot, out IEquippable equippable))
+            return;
+
+        // Call this slots IUsable.OnUse
+        if (equippable is IUsable usable)
+            usable.OnUse(_stats);
     }
 
     public void UseCharm(Charm charm)
